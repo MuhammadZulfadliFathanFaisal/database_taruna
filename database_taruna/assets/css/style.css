@@ -1,0 +1,27 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    background-color: #0077b6 !important;
+}
+
+.card {
+    border-radius: 20px;
+}
+
+.btn-primary {
+    background-color: #0077b6;
+    border: none;
+}
+
+.btn-warning {
+    background-color: #ffb703;
+    border: none;
+    color: #fff;
+}
+
+.btn-warning:hover {
+    background-color: #e09a00;
+}

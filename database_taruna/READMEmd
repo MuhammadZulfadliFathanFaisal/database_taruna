@@ -1,0 +1,138 @@
+# 📚 Database Taruna
+
+Sebuah sistem informasi berbasis web untuk mengelola **Data Taruna, Prestasi, dan Nilai Kondite**.  
+Dilengkapi dengan autentikasi multi-role: **Admin, Dosen, dan Taruna**.
+
+---
+
+## 🚀 Fitur Utama
+- **Login & Logout** dengan role (Admin, Dosen, Taruna).
+- **Admin**:
+  - Kelola data taruna (CRUD).
+  - Kelola user (Admin/Dosen/Taruna).
+  - Kelola prestasi & nilai kondite.
+- **Dosen**:
+  - Input & edit prestasi.
+  - Input & edit nilai kondite.
+- **Taruna**:
+  - Hanya bisa melihat data sendiri (Prestasi & Nilai Kondite).
+- **Pencarian data** (Taruna, Prestasi, Nilai Kondite).
+- Relasi data dengan **foreign key** (user ↔ taruna ↔ prestasi/nilai).
+
+---
+
+## 🛠️ Instalasi & Setup
+
+### 1. Persiapan
+- Install [Laragon](https://laragon.org/download/) (versi 6 disarankan).
+- Pastikan PHP sudah terinstall (contoh: `php-7.3.0-nts-Win32-VC15-x64`).
+- Jalankan Apache & MySQL melalui Laragon.
+
+### 2. Clone Repository
+```bash
+git clone https://github.com/username/database_taruna.git
+cd database_taruna
+3. Konfigurasi Database
+Buka file:
+
+php
+Salin kode
+config/db.php
+Sesuaikan dengan pengaturan MySQL lokal Anda:
+
+php
+Salin kode
+<?php
+$host = "localhost";
+$user = "root"; //bisa ganti dengan yang sesuai punya anda
+$pass = "";
+$db   = "db_taruna";
+
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+    die("Koneksi gagal: " . $conn->connect_error);
+}
+?>
+4. Import Database
+Masuk ke phpMyAdmin atau gunakan terminal:
+
+bash
+Salin kode
+mysql -u root -p db_taruna < config/db_taruna.sql
+Database akan otomatis terbuat dengan tabel:
+
+users
+
+taruna
+
+prestasi
+
+nilai_kondite
+
+5. Akun Default
+Admin
+Username: admin
+Password: admin123
+
+Dosen
+Username: dosen
+Password: dosen123
+
+Taruna
+Tambahkan lewat menu Admin → Manage Users.
+
+📂 Struktur Folder
+pgsql
+Salin kode
+database_taruna/
+│── config/
+│   ├── db.php
+│   ├── auth.php
+│   └── db_taruna.sql
+│
+│── includes/
+│   ├── header.php
+│   └── footer.php
+│   └── db_taruna.sql
+│
+│── pages/
+│   ├── data_taruna.php
+│   ├── tambah_taruna.php
+│   ├── edit_taruna.php
+│   ├── detail_taruna.php
+│   ├── nilai.php
+│   └── prestasi.php
+│
+│── assets/
+│   ├── css/style.css
+│   └── uploads/
+│
+│── index.php
+│── login.php
+│── register.php
+│── logout.php
+│── README.md
+▶️ Menjalankan Aplikasi
+Pastikan Laragon sudah berjalan.
+
+Simpan folder database_taruna/ di dalam C:\laragon\www\.
+
+Akses lewat browser:
+
+arduino
+Salin kode
+http://localhost/database_taruna/
+👨‍💻 Pengembangan
+Framework: Native PHP + MySQL + Bootstrap 5
+
+Autentikasi menggunakan password_hash() & password_verify()
+
+Struktur database dengan foreign key (relasi antar tabel).
+
+📌 Catatan
+Role taruna hanya bisa melihat data miliknya sendiri.
+
+Role admin dapat mengelola semua data.
+
+Role dosen hanya bisa mengisi Prestasi & Nilai Kondite.
